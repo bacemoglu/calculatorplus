@@ -44,46 +44,32 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
 .lang li a[aria-current]::after{content:"";width:12px;height:7px;margin-block-end:4px;border:solid currentColor;border-width:0 0 2.5px 2.5px;border-radius:1px;transform:rotate(-45deg)}
 .offer{position:relative;z-index:6;padding:calc(11px + env(safe-area-inset-top,0px)) var(--side) 11px;background:var(--ground);text-align:center;font-size:16px;font-weight:600}
 
-/* The page opens as the app: its colours, its display, its keys */
+/* The page opens in the colours of the app, with the app on its three devices */
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:calc(88px + var(--bar)) 0 36px;border-radius:0 0 40px 40px;background:var(--w5)}
 .mesh{position:absolute;inset:0;z-index:-1;width:100%;height:100%;
   background:linear-gradient(135deg,var(--w1),var(--w5) 52%,var(--w9))}
-.stage{display:grid;grid-template-columns:minmax(0,1fr);--gap:11px;--kh:62px;--max:76px}
 h1{font-size:clamp(33px,1.3rem + 3.5vw,58px);line-height:1.07;font-weight:700;letter-spacing:-.016em;text-wrap:balance}
 .lead{margin-top:14px;font-size:clamp(18.7px,1rem + .35vw,21px);line-height:1.4;font-weight:700;text-wrap:pretty}
 .soon{margin-top:14px;font-size:clamp(18.7px,1rem + .35vw,21px);font-weight:700}
 
-.screen{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;margin-top:22px;padding:0 6px 12px;text-align:right;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.tape{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:2px;min-height:48px;margin-bottom:4px;padding-left:60px}
-.tape button{max-width:100%;padding:0;border:0;background:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;line-height:21px;font-weight:600;opacity:.94;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tape button:first-child:nth-last-child(2){opacity:.72}
-.small,.big{white-space:nowrap;overflow:hidden;display:flex;justify-content:flex-end}
-.small{height:1.3em;line-height:1.3em;font-size:calc(var(--max)*.28);font-weight:500;opacity:.94}
-.big{height:calc(var(--max)*1.2);align-items:center;font-size:var(--max);line-height:1.2;font-weight:300}
-.big span,.small span{flex:none}
-.big.pop span{animation:pop .42s cubic-bezier(.3,1.7,.5,1);transform-origin:100% 50%}
+/* The iPhone always ends in a gap between the keys of the iPad behind it. */
+.devices{position:relative;aspect-ratio:350/422;margin-top:32px}
+.devices>div{position:absolute}
+.tablet{left:4.6%;top:0;width:95.4%;border-radius:4.67%/6.6%}
+.hand{left:0;bottom:0;width:52.3%;border-radius:16%/7.65%}
+.wrist{right:0;bottom:0;width:29%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.4))}
+.tablet,.hand{box-shadow:0 26px 48px -12px rgba(0,0,0,.44)}
+.now rect,.home{fill:var(--fg)}
+.strap{stroke:rgba(255,255,255,.17);stroke-width:1.6}
+/* A key that is being pressed, and an operator that waits for its second number */
+.hand [data-k]{transform-box:fill-box;transform-origin:center;transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
+.hand [data-k]>*{transition:fill .18s,stroke .18s}
+.hand .hit{transform:scale(.93)}
+.hand .hit:not(.e)>rect,.hand .wait>rect{fill:var(--on)}
+.hand .hit:not(.e)>text,.hand .wait>text{fill:var(--onfg)}
+.hand .hit:not(.e)>path,.hand .wait>path{stroke:var(--onfg)}
+.hand .pop{transform-box:fill-box;transform-origin:100% 50%;animation:pop .42s cubic-bezier(.3,1.7,.5,1)}
 @keyframes pop{30%{transform:scale(1.045)}}
-.key.fx{position:absolute;left:0;top:0;width:48px;height:48px}
-
-.pad{display:grid;gap:var(--gap);direction:ltr}
-.main{grid-template-columns:repeat(4,minmax(0,1fr))}
-.sci{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:var(--gap)}
-.key{display:flex;align-items:center;justify-content:center;min-width:0;height:var(--kh);margin:0;padding:0;border:0;border-radius:99px;background:var(--digit);box-shadow:inset 0 0 0 1px var(--rim);color:var(--fg);font-size:28px;line-height:1;font-weight:400;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .18s cubic-bezier(.3,1.5,.5,1),background-color .18s,color .18s}
-.key svg{width:1em;height:1em;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.key svg.wide{width:1.25em;height:1.25em}
-.key:focus-visible{outline-color:var(--fg);border-radius:99px}
-.key:active,.key.down{transform:scale(.94)}
-.u{background:var(--ut)}
-.o{background:var(--op);color:var(--opfg)}
-.main .o svg{stroke-width:2.6}
-.e{background:var(--eq);color:var(--eqfg)}
-.f{background:var(--fn);font-size:19px;font-weight:500}
-.key[aria-pressed=true],.key.wait{background:var(--on);color:var(--onfg)}
-.key.down:not(.e){background:var(--on);color:var(--onfg)}
-.sci .key{--kh:46px}
-.stage:not(.science) .sci{display:none}
-@media (hover:hover){.key:hover{box-shadow:inset 0 0 0 1px var(--rim),inset 0 0 0 99px rgba(255,255,255,.07)}}
 
 /* Calculator + what it adds = one plan, written like a sum */
 .sum{--key:52px;--space:16px;padding-top:52px}
@@ -146,31 +132,29 @@ h2{font-size:clamp(27px,1.25rem + 1.7vw,42px);line-height:1.12;font-weight:700;l
 @media (min-width:760px){
   body{--side:max(36px,env(safe-area-inset-left),env(safe-area-inset-right))}
   .hero{padding:calc(96px + var(--bar)) 0 44px;border-radius:0 0 56px 56px}
-  .stage{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;--kh:56px;--max:clamp(76px,8.4vw,108px)}
   .lead{margin-top:18px;max-width:31rem}
   .soon{margin-top:18px}
-  .pitch{padding-bottom:34px}
-  .screen{margin-top:0;padding:0 8px 18px}
-  .tape{padding-left:0}
-  .tape button{font-size:18px;line-height:25px}
-  .stage:not(.science) .sci,.sci{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
-  .sci .key{--kh:56px;order:0!important}
-  .f{font-size:20px}
-  .key.fx{display:none}
   .foot span{order:0;flex:1 0 auto}
   .sum{--key:64px;--space:24px;padding-top:76px}
   .line{padding-block:44px}
-  .hero h1{margin-inline-end:-46%}
   .icons{gap:16px}
 }
+@media (min-width:560px){
+  .devices{width:min(100%,560px);aspect-ratio:648/580;margin:44px auto 0}
+  .tablet{left:3.2%;width:92.3%}
+  .hand{width:38.4%}
+  .wrist{width:23%}
+}
 @media (min-width:980px){
+  .stage{display:grid;grid-template-columns:minmax(0,27.5rem) minmax(0,1fr);column-gap:clamp(36px,4.2vw,52px);align-items:center}
+  .pitch h1{font-size:clamp(40px,4.2vw,52px)}
+  .devices{width:100%;margin:0}
   .line{grid-template-columns:var(--key) minmax(0,25rem) minmax(0,1fr);--space:28px}
   .show{grid-column:3;margin:0;padding-inline-start:clamp(0px,3vw,56px);justify-self:end;width:100%}
   .icons{max-width:none;gap:clamp(12px,1.4vw,18px)}
   .watches{justify-content:flex-end;gap:40px}
   .watches .pic{width:220px}
   .duo{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:34px}
-  .hero h1{margin-inline-end:-28%}
   .total .say{grid-column:2/-1}
   .points{grid-template-columns:repeat(2,max-content);gap:12px 56px}
 }
